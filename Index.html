@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome | Library Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animated gradient background */
+    body {
+      background: linear-gradient(270deg, #4f46e5, #9333ea, #ec4899, #f59e0b);
+      background-size: 800% 800%;
+      animation: gradientShift 20s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center text-white">
+  <div class="text-center px-6">
+    <h1 class="text-6xl font-extrabold mb-6 drop-shadow-xl animate-bounce">📚 Welcome to Our Library</h1>
+
+    <p class="text-lg max-w-2xl mx-auto mb-6 font-light leading-relaxed">
+      Discover a universe of knowledge, stories, and wisdom.  
+      Our digital library is a friendly place to explore, manage, and enjoy books.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
+      <div class="p-4 bg-white/20 rounded-lg shadow-md backdrop-blur">✅ Add & manage books easily</div>
+      <div class="p-4 bg-white/20 rounded-lg shadow-md backdrop-blur">✅ Track availability & issued status</div>
+      <div class="p-4 bg-white/20 rounded-lg shadow-md backdrop-blur">✅ Smart search by title or author</div>
+      <div class="p-4 bg-white/20 rounded-lg shadow-md backdrop-blur">✅ Light & Dark mode experience</div>
+    </div>
+
+    <a href="Welcome.html"
+       class="px-8 py-3 bg-yellow-400 text-black font-bold rounded-lg shadow-lg hover:bg-yellow-500 transition transform hover:scale-105 inline-block">
+       Enter Library →
+    </a>
+  </div>
+</body>
+</html>

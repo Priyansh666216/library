@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Digital Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Header Gradient */
+    .animated-gradient {
+      background: linear-gradient(270deg, #1e3a8a, #9333ea, #f59e0b, #10b981);
+      background-size: 800% 800%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    /* Footer Gradient */
+    .animated-gradient-footer {
+      background: linear-gradient(270deg, #3b82f6, #9333ea, #6366f1, #10b981);
+      background-size: 800% 800%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Gradient-friendly buttons */
+    .header-btn {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-weight: 500;
+      border-radius: 0.375rem;
+      padding: 0.4rem 0.75rem;
+      transition: background 0.3s ease;
+    }
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header id="header" class="animated-gradient text-white p-4 flex justify-between items-center">
+    <h1 id="title" class="text-2xl font-bold">📚 Digital Library</h1>
+    <div class="space-x-2">
+      <button id="toggleTitle" class="header-btn">Toggle Title</button>
+      <button id="toggleTheme" class="header-btn">🌙 Dark</button>
+      <button id="openForm" class="header-btn">Add Book</button>
+    </div>
+  </header>
+
+  <!-- Controls -->
+  <section class="p-4 flex flex-wrap gap-2 items-center justify-between">
+    <input type="text" id="searchInput" placeholder="Search by title or author..." 
+           class="border p-2 rounded w-full md:w-1/3 dark:bg-gray-700 dark:text-white">
+    <select id="statusFilter" 
+            class="border p-2 rounded w-full md:w-40 bg-white text-gray-900 dark:bg-gray-700 dark:text-white">
+      <option value="all">All</option>
+      <option value="available">Available</option>
+      <option value="issued">Issued</option>
+    </select>
+  </section>
+
+  <!-- Book Table -->
+  <section class="p-4 flex-1 overflow-x-auto">
+    <table class="min-w-full border">
+      <thead class="bg-gray-200 dark:bg-gray-700">
+        <tr>
+          <th class="p-2 border">Cover</th>
+          <th class="p-2 border">Title</th>
+          <th class="p-2 border">Author</th>
+          <th class="p-2 border">Status</th>
+          <th class="p-2 border">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookList" class="divide-y"></tbody>
+    </table>
+  </section>
+
+  <!-- Modal -->
+  <div id="bookFormModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded w-96 shadow-lg">
+      <h2 id="formHeading" class="text-xl font-bold mb-4">Add New Book</h2>
+      <form id="bookForm" class="space-y-4">
+        <input type="text" id="bookTitle" placeholder="Book Title" required 
+               class="w-full p-2 border rounded dark:bg-gray-700 dark:text-white"/>
+        <input type="text" id="bookAuthor" placeholder="Author" required 
+               class="w-full p-2 border rounded dark:bg-gray-700 dark:text-white"/>
+        <input type="url" id="bookCover" placeholder="Cover Image URL" required 
+               class="w-full p-2 border rounded dark:bg-gray-700 dark:text-white"/>
+        <img id="coverPreview" class="w-24 h-32 object-cover rounded mx-auto" alt="Preview"/>
+        <select id="bookStatus" class="w-full p-2 border rounded dark:bg-gray-700 dark:text-white">
+          <option value="available">Available</option>
+          <option value="issued">Issued</option>
+        </select>
+        <div class="flex justify-end space-x-2">
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save</button>
+          <button type="button" id="cancelForm" class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="animated-gradient-footer text-center p-4 text-sm text-white">
+    <p class="font-semibold mb-2">🚀 Team: Bug Busters</p>
+    <p class="flex flex-wrap justify-center gap-4">
+      <span>212&nbsp;Priyanshu Shukla</span>
+      <span>|</span>
+      <span>330&nbsp;Akansha Kumari</span>
+      <span>|</span>
+      <span>339&nbsp;Mridusmita Phukan</span>
+    </p>
+    <p class="mt-2">📚 Digital Library &copy; 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
